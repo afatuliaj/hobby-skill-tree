@@ -4,6 +4,8 @@ A live, Notion-connected 3-way RPG skill tree tracking **Productive** (upper-lef
 
 **Live site:** https://hobby-skill-tree.vercel.app
 
+![Hobby Skill Tree](./docs/preview.jpg)
+
 ## Features
 
 - **3-way Witcher-inspired dark-steel spider tree:** Parallel 45-degree PCB-style bus rails radiate out from a central octagonal 8-bit pixel medallion into three distinct wings (`PRODUCTIVE`, `CREATIVE`, and `PERSONAL`), complete with a faint architectural grid, quadrant-tinted drifting particles, and Notion iframe embed support.
