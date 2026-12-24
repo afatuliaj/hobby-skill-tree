@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "src/app/api/schedules/vlog-sync/route.ts": {
+      "experimentalTriggers": [
+        {
+          "type": "schedule/v1beta"
+        }
+      ]
+    }
+  },
+  "schedules": {
+    "vlog-sync": {
+      "schedule": "0 */6 * * *",
+      "timezone": "Europe/London",
+      "function": "api/schedules/vlog-sync"
+    }
+  }
+}
