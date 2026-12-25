@@ -187,7 +187,7 @@ function WitcherSquareFrame({
   );
 }
 
-/** Option 1 Boss Square (every 5th square): Gilded Signet with gold double-bevel + L corner brackets + top crest */
+/** Option 1 Boss Square (every 5th square): Gilded Signet with double-bevel + L corner brackets + top crest */
 function BossSignetFrame({
   x,
   y,
@@ -195,6 +195,9 @@ function BossSignetFrame({
   unlocked,
   selected,
   hovered,
+  outerStroke,
+  innerStroke,
+  bracketStroke,
 }: {
   x: number;
   y: number;
@@ -202,14 +205,15 @@ function BossSignetFrame({
   unlocked: boolean;
   selected: boolean;
   hovered: boolean;
+  outerStroke?: string;
+  innerStroke?: string;
+  bracketStroke?: string;
 }) {
-  const outerGold = unlocked
-    ? hovered || selected
-      ? "#f5dc93"
-      : "#e0bc64"
-    : "#705d33";
-  const innerGold = unlocked ? "#8f7230" : "#42371e";
-  const bracketGold = unlocked ? "#f0d386" : "#786336";
+  const outerColor =
+    outerStroke ??
+    (unlocked ? (hovered || selected ? "#f5dc93" : "#e0bc64") : "#343e4d");
+  const innerColor = innerStroke ?? (unlocked ? "#8f7230" : "#222934");
+  const bracketColor = bracketStroke ?? (unlocked ? "#f0d386" : "#3b4657");
   const b = 5; // bracket overhang
   const arm = 11; // L-arm length
   const cx = x + size / 2;
@@ -235,19 +239,19 @@ function BossSignetFrame({
         width={size + 5}
         height={size + 5}
         fill="none"
-        stroke={outerGold}
+        stroke={outerColor}
         strokeWidth="0.9"
         opacity={unlocked ? 0.6 : 0.4}
       />
 
-      {/* Primary gilded double-bevel frame */}
+      {/* Primary double-bevel frame */}
       <rect
         x={x}
         y={y}
         width={size}
         height={size}
         fill="none"
-        stroke={outerGold}
+        stroke={outerColor}
         strokeWidth="1.8"
       />
       <rect
@@ -256,40 +260,40 @@ function BossSignetFrame({
         width={size - 8}
         height={size - 8}
         fill="none"
-        stroke={innerGold}
+        stroke={innerColor}
         strokeWidth="1"
       />
 
-      {/* Extended gilded L-shaped corner brackets */}
+      {/* Extended L-shaped corner brackets */}
       <polyline
         points={`${x - b},${y - b + arm} ${x - b},${y - b} ${x - b + arm},${y - b}`}
         fill="none"
-        stroke={bracketGold}
+        stroke={bracketColor}
         strokeWidth="1.6"
       />
       <polyline
         points={`${x + size + b - arm},${y - b} ${x + size + b},${y - b} ${x + size + b},${y - b + arm}`}
         fill="none"
-        stroke={bracketGold}
+        stroke={bracketColor}
         strokeWidth="1.6"
       />
       <polyline
         points={`${x - b},${y + size + b - arm} ${x - b},${y + size + b} ${x - b + arm},${y + size + b}`}
         fill="none"
-        stroke={bracketGold}
+        stroke={bracketColor}
         strokeWidth="1.6"
       />
       <polyline
         points={`${x + size + b - arm},${y + size + b} ${x + size + b},${y + size + b} ${x + size + b},${y + size + b - arm}`}
         fill="none"
-        stroke={bracketGold}
+        stroke={bracketColor}
         strokeWidth="1.6"
       />
 
-      {/* Top gilded signet crest */}
+      {/* Top signet crest */}
       <polygon
         points={`${cx},${y - 9.5} ${cx + 4.5},${y - 4} ${cx},${y - 1.5} ${cx - 4.5},${y - 4}`}
-        fill={bracketGold}
+        fill={bracketColor}
       />
     </>
   );
@@ -1461,6 +1465,11 @@ export function SpiderCanvas({
                               unlocked={false}
                               selected={isSelected}
                               hovered={isHovered}
+                              outerStroke={
+                                isHovered || isSelected ? "#e5c378" : "#9c7c3c"
+                              }
+                              innerStroke="#5c4823"
+                              bracketStroke="#b89246"
                             />
                           ) : (
                             <WitcherSquareFrame
@@ -1497,9 +1506,7 @@ export function SpiderCanvas({
                             color={
                               isHovered || isSelected
                                 ? "#8c96a6"
-                                : square.isBoss
-                                  ? "#786336"
-                                  : theme.glyphLocked
+                                : theme.glyphLocked
                             }
                             opacity={isHovered || isSelected ? 0.72 : 0.48}
                           />
@@ -1511,6 +1518,15 @@ export function SpiderCanvas({
                               unlocked={false}
                               selected={isSelected}
                               hovered={isHovered}
+                              outerStroke={
+                                isHovered || isSelected ? "#6b7687" : "#343e4d"
+                              }
+                              innerStroke={
+                                isHovered || isSelected ? "#454e5c" : "#222934"
+                              }
+                              bracketStroke={
+                                isHovered || isSelected ? "#758194" : "#3b4657"
+                              }
                             />
                           ) : (
                             <WitcherSquareFrame
