@@ -927,9 +927,9 @@ export function SpiderCanvas({
           </radialGradient>
 
           <radialGradient id="witcher-pipeline-fill" cx="50%" cy="48%" r="68%">
-            <stop offset="0%" stopColor="#3a2d17" />
-            <stop offset="65%" stopColor="#1b160e" />
-            <stop offset="100%" stopColor="#0e0c09" />
+            <stop offset="0%" stopColor="#46371b" />
+            <stop offset="65%" stopColor="#221c10" />
+            <stop offset="100%" stopColor="#110e0a" />
           </radialGradient>
 
           <radialGradient id="witcher-locked-fill" cx="50%" cy="50%" r="72%">
@@ -1439,9 +1439,9 @@ export function SpiderCanvas({
                         </g>
                       )}
 
-                      {/* PIPELINE SQUARE (In progress / Editing / Ready -> original gold, 50% more faded) */}
+                      {/* PIPELINE SQUARE (In progress / Editing / Ready -> antique gold, ~15% brighter than 50% fade) */}
                       {square.kind === "pipeline" && (
-                        <g opacity={isHovered || isSelected ? 0.88 : 0.5}>
+                        <g opacity={isHovered || isSelected ? 0.94 : 0.62}>
                           <rect
                             x={pSq.x}
                             y={pSq.y}
@@ -1454,8 +1454,8 @@ export function SpiderCanvas({
                             x={pSq.x + 9}
                             y={pSq.y + 9}
                             size={pSq.size - 18}
-                            color="#d6ae5e"
-                            opacity={isHovered || isSelected ? 0.95 : 0.74}
+                            color="#e0ba68"
+                            opacity={isHovered || isSelected ? 0.98 : 0.8}
                           />
                           {square.isBoss ? (
                             <BossSignetFrame
@@ -1466,10 +1466,10 @@ export function SpiderCanvas({
                               selected={isSelected}
                               hovered={isHovered}
                               outerStroke={
-                                isHovered || isSelected ? "#e5c378" : "#9c7c3c"
+                                isHovered || isSelected ? "#ebd088" : "#ad8a44"
                               }
-                              innerStroke="#5c4823"
-                              bracketStroke="#b89246"
+                              innerStroke="#695328"
+                              bracketStroke="#c9a151"
                             />
                           ) : (
                             <WitcherSquareFrame
@@ -1477,10 +1477,10 @@ export function SpiderCanvas({
                               y={pSq.y}
                               size={pSq.size}
                               outerStroke={
-                                isHovered || isSelected ? "#e5c378" : "#9c7c3c"
+                                isHovered || isSelected ? "#ebd088" : "#ad8a44"
                               }
-                              innerStroke="#5c4823"
-                              notchFill="#b89246"
+                              innerStroke="#695328"
+                              notchFill="#c9a151"
                               selected={isSelected}
                               hovered={isHovered}
                             />
@@ -1635,12 +1635,11 @@ export function SpiderCanvas({
             {data.totalEarnedSquares}{" "}
             {data.totalEarnedSquares === 1 ? "Square" : "Squares"} Unlocked
           </p>
-          <p className="mt-0.5 font-mono text-[11px] text-neutral-400">
-            {data.totalPostedItems} posted
-            {data.totalBossSquares > 0
-              ? ` · Boss Lvl ${data.totalBossSquares}`
-              : ""}
-          </p>
+          {data.totalBossSquares > 0 && (
+            <p className="mt-0.5 font-mono text-[11px] text-neutral-400">
+              Boss Lvl {data.totalBossSquares}
+            </p>
+          )}
         </div>
       )}
 

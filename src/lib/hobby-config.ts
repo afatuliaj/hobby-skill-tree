@@ -96,14 +96,15 @@ export function getProfileLink(
   }
   if (lower === "youtube") {
     const cleanUrl = (youtubeChannelUrl ?? "").trim();
-    if (cleanUrl.startsWith("https://") || cleanUrl.startsWith("http://")) {
-      return {
-        url: cleanUrl,
-        label: "YouTube Channel",
-        platform: "YouTube",
-      };
-    }
-    return null;
+    const resolvedUrl =
+      cleanUrl.startsWith("https://") || cleanUrl.startsWith("http://")
+        ? cleanUrl
+        : "https://www.youtube.com/@afatuliaj";
+    return {
+      url: resolvedUrl,
+      label: "youtube.com/@afatuliaj",
+      platform: "YouTube",
+    };
   }
   if (lower === "boot.dev" || lower === "devops" || lower === "gym" || lower === "reading") {
     return null;
