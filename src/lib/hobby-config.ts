@@ -14,8 +14,8 @@ export const PIPELINE_STATUS_SET = new Set<string>(PIPELINE_STATUSES);
 
 /** Number of Posted entries needed to complete one full square. Default is 1. */
 export const POSTS_PER_SQUARE: Record<string, number> = {
-  AlexVsChin: 10,
-  Vlog: 10,
+  AlexVsChin: 3,
+  Vlog: 3,
   Gym: 2,
 };
 

@@ -11,7 +11,7 @@ A live, Notion-connected 3-way RPG skill tree tracking **Productive** (upper-lef
 - **3-way Witcher-inspired dark-steel spider tree:** Parallel 45-degree PCB-style bus rails radiate out from a central octagonal 8-bit pixel medallion into three distinct wings (`PRODUCTIVE`, `CREATIVE`, and `PERSONAL`), complete with a faint architectural grid, quadrant-tinted drifting particles, and Notion iframe embed support.
 - **Live Notion sync (3 databases):** Reads `Productive Hobbies`, `Creative Hobbies`, and `Personal Hobbies` server-side via `/api/tree` (60-second cache plus manual Sync). Adding a new `Type` option in Notion automatically spawns a new branch.
 - **Progression mechanics:**
-  - `Posted` entries extend a branch with lit coloured squares (`1` post per square by default; `10` posts per square for `AlexVsChin` and `Vlog`; `2` sessions per square for `Gym`, with proportional partial-fill progress).
+  - `Posted` entries extend a branch with lit coloured squares (`1` post per square by default; `3` posts per square for `AlexVsChin` and `Vlog`; `2` sessions per square for `Gym`, with proportional partial-fill progress).
   - `In progress`, `Editing`, and `Ready` entries render as 50%-faded antique gold squares.
   - Non-posted backlog entries render as progressively fading hoverable squares (`n` items = `n` squares; `Vlog` and `Gym` remain strictly Posted-only).
   - Branches updated within the last 14 days display a subtle neon rail shimmer and square glints.
