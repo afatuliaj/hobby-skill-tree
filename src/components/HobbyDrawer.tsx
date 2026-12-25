@@ -8,6 +8,7 @@ import type { HobbyLeg, PublicHobbyItem } from "@/lib/types";
 interface HobbyDrawerProps {
   leg: HobbyLeg | null;
   selectedSquareId: string | null;
+  onSelectSquareId: (squareId: string) => void;
   onClose: () => void;
 }
 
@@ -40,6 +41,7 @@ function statusBadgeClasses(status: PublicHobbyItem["status"]): string {
 export function HobbyDrawer({
   leg,
   selectedSquareId,
+  onSelectSquareId,
   onClose,
 }: HobbyDrawerProps) {
   useEffect(() => {
@@ -54,7 +56,6 @@ export function HobbyDrawer({
   if (!leg) return null;
 
   const theme = getHobbyTheme(leg.name, leg.side);
-  const accentHighlight = theme.drawerHighlight;
   const accentBar = theme.drawerBar;
 
   const selectedSquare = selectedSquareId
@@ -64,15 +65,31 @@ export function HobbyDrawer({
     (selectedSquare?.items ?? []).map((item) => item.id)
   );
 
-  // Order within unified single column: Queued (top, faded) -> In progress (yellow) -> Done (posted, newest first)
-  const queuedItems = leg.backlogItems;
-  const pipelineItems = leg.pipelineItems;
+  // Map every item ID to its corresponding square on the branch so clicking any card selects it live on the tree
+  const itemToSquareId = new Map<string, string>();
+  for (const sq of leg.squares) {
+    for (const item of sq.items) {
+      itemToSquareId.set(item.id, sq.id);
+    }
+  }
+
+  const handleCardClick = (itemId: string) => {
+    const sqId = itemToSquareId.get(itemId);
+    if (sqId) onSelectSquareId(sqId);
+  };
+
+  // Match branch progression bottom-to-top:
+  // Furthest queued (dimmest) at top -> nearest queued (brightest fade) right above In progress -> In progress -> Done (#N .. #1)
+  const queuedDisplay = leg.backlogItems
+    .map((item, queueIndex) => ({ item, queueIndex }))
+    .reverse();
+  const pipelineDisplay = leg.pipelineItems.slice().reverse();
   const numberedPosted = leg.postedItems
     .map((item, idx) => ({ item, orderNumber: idx + 1 }))
     .reverse();
 
   const totalItems =
-    queuedItems.length + pipelineItems.length + numberedPosted.length;
+    queuedDisplay.length + pipelineDisplay.length + numberedPosted.length;
 
   return (
     <>
@@ -214,131 +231,135 @@ export function HobbyDrawer({
             </div>
           ) : (
             <ul className="space-y-2">
-              {/* 1. Queued / backlog items (top, faded cool slate matching branch backlog squares) */}
-              {queuedItems.map((item, idx) => {
+              {/* 1. Queued / backlog items (furthest/dimmest at top -> nearest/brightest fade directly above In progress) */}
+              {queuedDisplay.map(({ item, queueIndex }) => {
                 const isHighlighted = highlightedIds.has(item.id);
                 const fadeOpacity = isHighlighted
-                  ? 0.92
-                  : ([0.62, 0.46, 0.34][idx] ?? 0.34);
+                  ? 0.94
+                  : ([0.64, 0.44, 0.28][queueIndex] ?? 0.28);
                 return (
-                  <li
-                    key={item.id}
-                    style={{ opacity: fadeOpacity }}
-                    className={`border px-3.5 py-2.5 transition-opacity duration-150 hover:opacity-90 ${
-                      isHighlighted
-                        ? "border-[#6b7687] bg-[#161a24] text-neutral-200"
-                        : "border-[#343e4d] bg-[#0e1118] text-neutral-400"
-                    }`}
-                  >
-                    <p className="text-sm font-medium leading-snug">
-                      {item.name}
-                    </p>
-                  </li>
-                );
-              })}
-
-              {/* 2. In progress / pipeline items (middle, matching antique yellow) */}
-              {pipelineItems.map((item) => {
-                const isHighlighted = highlightedIds.has(item.id);
-                return (
-                  <li
-                    key={item.id}
-                    className={`border px-3.5 py-3 transition-colors duration-150 ${
-                      isHighlighted
-                        ? "border-[#ebd088]/75 bg-[#2e2412]/80"
-                        : "border-[#ad8a44]/55 bg-[#1d170d]/85"
-                    }`}
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <p className="text-sm font-medium leading-snug text-[#efe2c2]">
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      onClick={() => handleCardClick(item.id)}
+                      style={{ opacity: fadeOpacity }}
+                      className={`w-full cursor-pointer border px-3.5 py-2.5 text-left transition-all duration-150 hover:opacity-95 ${
+                        isHighlighted
+                          ? "border-[#7d8a9c] bg-[#191e29] text-neutral-100"
+                          : "border-[#343e4d] bg-[#0e1118] text-neutral-300"
+                      }`}
+                    >
+                      <p className="text-sm font-medium leading-snug">
                         {item.name}
                       </p>
-                      <span
-                        className={`shrink-0 border px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.06em] ${statusBadgeClasses(
-                          item.status
-                        )}`}
-                      >
-                        {item.status}
-                      </span>
-                    </div>
-                    {item.date && (
-                      <p className="mt-1 font-mono text-[11px] text-[#b89d65]">
-                        {formatDate(item.date)}
-                      </p>
-                    )}
+                    </button>
                   </li>
                 );
               })}
 
-              {/* 3. Done / Posted items (bottom, newest first, no eyebrow) */}
+              {/* 2. In progress / pipeline items (middle, antique yellow) */}
+              {pipelineDisplay.map((item) => {
+                const isHighlighted = highlightedIds.has(item.id);
+                return (
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      onClick={() => handleCardClick(item.id)}
+                      className={`w-full cursor-pointer border px-3.5 py-3 text-left transition-colors duration-150 ${
+                        isHighlighted
+                          ? "border-[#f2d98d]/90 bg-[#362a14]/90"
+                          : "border-[#ad8a44]/60 bg-[#1d170d]/85 hover:border-[#cfa859]/75"
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <p className="text-sm font-medium leading-snug text-[#efe2c2]">
+                          {item.name}
+                        </p>
+                        <span
+                          className={`shrink-0 border px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.06em] ${statusBadgeClasses(
+                            item.status
+                          )}`}
+                        >
+                          {item.status}
+                        </span>
+                      </div>
+                      {item.date && (
+                        <p className="mt-1 font-mono text-[11px] text-[#b89d65]">
+                          {formatDate(item.date)}
+                        </p>
+                      )}
+                    </button>
+                  </li>
+                );
+              })}
+
+              {/* 3. Done / Posted items (all full branch colour; clicked item 15% brighter, no left bar) */}
               {numberedPosted.map(({ item, orderNumber }) => {
                 const isHighlighted = highlightedIds.has(item.id);
                 return (
-                  <li
-                    key={item.id}
-                    className={`border px-3.5 py-3 transition-colors duration-150 ${
-                      isHighlighted
-                        ? accentHighlight
-                        : "border-[#4b5b6e]/32 bg-[#12161f]"
-                    }`}
-                    style={
-                      !isHighlighted
-                        ? { borderLeftColor: theme.borderOuter, borderLeftWidth: "2px" }
-                        : undefined
-                    }
-                  >
-                    <div className="min-w-0 space-y-1">
-                      <div className="flex items-center gap-2">
-                        <span
-                          className="font-mono text-[11px] font-semibold"
-                          style={{ color: theme.borderOuter }}
-                        >
-                          #{orderNumber}
-                        </span>
-                        <p className="text-sm font-medium leading-snug text-neutral-100">
-                          {item.name}
-                        </p>
-                      </div>
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      onClick={() => handleCardClick(item.id)}
+                      className={`w-full cursor-pointer border px-3.5 py-3 text-left transition-colors duration-150 ${
+                        isHighlighted
+                          ? theme.drawerSelected
+                          : `${theme.drawerHighlight} hover:brightness-110`
+                      }`}
+                    >
+                      <div className="min-w-0 space-y-1">
+                        <div className="flex items-center gap-2">
+                          <span
+                            className="font-mono text-[11px] font-semibold"
+                            style={{ color: theme.borderOuter }}
+                          >
+                            #{orderNumber}
+                          </span>
+                          <p className="text-sm font-medium leading-snug text-neutral-100">
+                            {item.name}
+                          </p>
+                        </div>
 
-                      <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-neutral-400">
-                        {item.date && (
-                          <span className="font-mono">
-                            {formatDate(item.date)}
-                          </span>
-                        )}
-                        {item.category && (
-                          <span className="border border-white/10 bg-white/[0.04] px-1.5 py-0.5 text-[10px] text-neutral-300">
-                            {item.category}
-                          </span>
-                        )}
-                        {item.winner && (
-                          <span className="border border-white/10 bg-white/[0.04] px-1.5 py-0.5 text-[10px] text-neutral-200">
-                            {item.winner === "Draw"
-                              ? "Draw"
-                              : `${item.winner} won`}
-                          </span>
-                        )}
-                        {typeof item.alexScore === "number" &&
-                          typeof item.chinScore === "number" && (
-                            <span className="font-mono text-[10px] text-neutral-400">
-                              ({item.alexScore}-{item.chinScore})
+                        <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-neutral-300/80">
+                          {item.date && (
+                            <span className="font-mono">
+                              {formatDate(item.date)}
                             </span>
                           )}
-                      </div>
-
-                      {item.games && item.games.length > 0 && (
-                        <div className="flex flex-wrap gap-1 pt-1">
-                          {item.games.map((game) => (
-                            <span
-                              key={game}
-                              className="border border-[#5a6c82]/30 bg-[#0d1118] px-1.5 py-0.5 text-[10px] text-neutral-300"
-                            >
-                              {game}
+                          {item.category && (
+                            <span className="border border-white/10 bg-white/[0.05] px-1.5 py-0.5 text-[10px] text-neutral-200">
+                              {item.category}
                             </span>
-                          ))}
+                          )}
+                          {item.winner && (
+                            <span className="border border-white/10 bg-white/[0.05] px-1.5 py-0.5 text-[10px] text-neutral-100">
+                              {item.winner === "Draw"
+                                ? "Draw"
+                                : `${item.winner} won`}
+                            </span>
+                          )}
+                          {typeof item.alexScore === "number" &&
+                            typeof item.chinScore === "number" && (
+                              <span className="font-mono text-[10px] text-neutral-300">
+                                ({item.alexScore}-{item.chinScore})
+                              </span>
+                            )}
                         </div>
-                      )}
-                    </div>
+
+                        {item.games && item.games.length > 0 && (
+                          <div className="flex flex-wrap gap-1 pt-1">
+                            {item.games.map((game) => (
+                              <span
+                                key={game}
+                                className="border border-white/15 bg-black/25 px-1.5 py-0.5 text-[10px] text-neutral-200"
+                              >
+                                {game}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </button>
                   </li>
                 );
               })}

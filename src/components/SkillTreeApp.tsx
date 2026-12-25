@@ -220,6 +220,7 @@ export function SkillTreeApp({
       <HobbyDrawer
         leg={selectedLeg}
         selectedSquareId={selectedSquareId}
+        onSelectSquareId={setSelectedSquareId}
         onClose={handleCloseDrawer}
       />
       <ShippedLogDrawer

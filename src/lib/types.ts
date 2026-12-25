@@ -27,6 +27,8 @@ export interface RawNotionRow {
   lastEditedTime?: string;
   sourceId?: string | null;
   vlogCreated?: boolean;
+  /** Optional numeric Order / Priority column in Notion for explicit custom ordering */
+  order?: number | null;
   category: string | null;
   winner: "Alex" | "Chin" | "Draw" | null;
   alexScore: number | null;

@@ -147,6 +147,12 @@ function parseNotionPage(page: NotionPage): RawNotionRow {
     lastEditedTime: page.last_edited_time ?? page.created_time ?? "",
     sourceId: extractRichText(props["Source ID"]),
     vlogCreated: Boolean(props["Vlog Created"]?.checkbox),
+    order:
+      typeof props["Order"]?.number === "number"
+        ? props["Order"].number
+        : typeof props["Priority"]?.number === "number"
+          ? props["Priority"].number
+          : null,
     category: extractSelect(props["Category"]),
     winner: extractWinner(props["Winner"]),
     alexScore:

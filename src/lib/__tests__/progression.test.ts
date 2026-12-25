@@ -80,8 +80,8 @@ describe("buildSkillTree progression, Personal Hobbies, and Boss Recaps", () => 
 
     const research = tree.productiveLegs.find((l) => l.name === "Research")!;
     expect(research.backlogItems.map((i) => i.name)).toEqual([
-      "Good to do idea",
       "Secret unpublished idea",
+      "Good to do idea",
       "Shortwave radio",
     ]);
     expect(research.squares.map((s) => s.kind)).toEqual([

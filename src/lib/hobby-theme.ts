@@ -15,6 +15,7 @@ export interface HobbyVisualTheme {
   drawerDiamond: string;
   drawerText: string;
   drawerHighlight: string;
+  drawerSelected: string;
   drawerBar: string;
 }
 
@@ -32,6 +33,7 @@ export const HOBBY_THEMES: Record<HobbyHueKey, HobbyVisualTheme> = {
     drawerDiamond: "bg-[#5582c8]",
     drawerText: "text-[#82b0f2]",
     drawerHighlight: "border-[#4b73b0]/70 bg-[#102442]/60",
+    drawerSelected: "border-[#7eaaf0]/95 bg-[#193a6b]/85",
     drawerBar: "bg-[#4d7cc4]",
   },
   green: {
@@ -47,6 +49,7 @@ export const HOBBY_THEMES: Record<HobbyHueKey, HobbyVisualTheme> = {
     drawerDiamond: "bg-[#4e9468]",
     drawerText: "text-[#7cc99a]",
     drawerHighlight: "border-[#427d58]/70 bg-[#0e2d1b]/60",
+    drawerSelected: "border-[#73bf90]/95 bg-[#16472b]/85",
     drawerBar: "bg-[#468c60]",
   },
   rust: {
@@ -62,6 +65,7 @@ export const HOBBY_THEMES: Record<HobbyHueKey, HobbyVisualTheme> = {
     drawerDiamond: "bg-[#b8593d]",
     drawerText: "text-[#e38c70]",
     drawerHighlight: "border-[#964932]/70 bg-[#36160d]/60",
+    drawerSelected: "border-[#cf795d]/95 bg-[#522316]/85",
     drawerBar: "bg-[#b0553a]",
   },
   purple: {
@@ -77,6 +81,7 @@ export const HOBBY_THEMES: Record<HobbyHueKey, HobbyVisualTheme> = {
     drawerDiamond: "bg-[#9268bf]",
     drawerText: "text-[#c09ae8]",
     drawerHighlight: "border-[#734f9c]/70 bg-[#231238]/60",
+    drawerSelected: "border-[#a781d4]/95 bg-[#381e59]/85",
     drawerBar: "bg-[#885eb5]",
   },
   magenta: {
@@ -92,6 +97,7 @@ export const HOBBY_THEMES: Record<HobbyHueKey, HobbyVisualTheme> = {
     drawerDiamond: "bg-[#bd4f89]",
     drawerText: "text-[#e889bb]",
     drawerHighlight: "border-[#943e6c]/70 bg-[#361025]/60",
+    drawerSelected: "border-[#cf6ca1]/95 bg-[#541b3b]/85",
     drawerBar: "bg-[#b54a83]",
   },
   yellow: {
@@ -107,6 +113,7 @@ export const HOBBY_THEMES: Record<HobbyHueKey, HobbyVisualTheme> = {
     drawerDiamond: "bg-[#cca83d]",
     drawerText: "text-[#ebd07c]",
     drawerHighlight: "border-[#9e802c]/70 bg-[#33290e]/60",
+    drawerSelected: "border-[#d6b554]/95 bg-[#4f4017]/85",
     drawerBar: "bg-[#c4a037]",
   },
 };

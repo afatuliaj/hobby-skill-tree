@@ -29,6 +29,15 @@ function slugify(value: string): string {
     .replace(/^-|-$/g, "");
 }
 
+function compareNotionOrder(a: RawNotionRow, b: RawNotionRow): number {
+  const ordA = typeof a.order === "number" ? a.order : null;
+  const ordB = typeof b.order === "number" ? b.order : null;
+  if (ordA !== null && ordB !== null && ordA !== ordB) return ordA - ordB;
+  if (ordA !== null && ordB === null) return -1;
+  if (ordA === null && ordB !== null) return 1;
+  return 0; // Preserve exact Notion API returned row order
+}
+
 function compareChronological(a: RawNotionRow, b: RawNotionRow): number {
   const dateA = a.date ?? a.createdTime;
   const dateB = b.date ?? b.createdTime;
@@ -153,10 +162,10 @@ function buildSideLegs(
       .sort(compareChronological);
     const pipelineRaw = (groupedPipeline.get(hobbyName) ?? [])
       .slice()
-      .sort(compareChronological);
+      .sort(compareNotionOrder);
     const backlogRaw = (groupedBacklog.get(hobbyName) ?? [])
       .slice()
-      .sort(compareChronological);
+      .sort(compareNotionOrder);
 
     const postedOnly = isPostedOnlyHobby(hobbyName);
 
