@@ -13,7 +13,7 @@ A live, Notion-connected 3-way RPG skill tree tracking **Productive** (upper-lef
 - **Progression mechanics:**
   - `Posted` entries extend a branch with lit coloured squares (`1` post per square by default; `3` posts per square for `AlexVsChin` and `Vlog`; `2` sessions per square for `Gym`, with proportional partial-fill progress).
   - `In progress`, `Editing`, and `Ready` entries render as 50%-faded antique gold squares.
-  - Non-posted backlog entries render as progressively fading hoverable squares (`n` items = `n` squares; `Vlog` and `Gym` remain strictly Posted-only).
+  - Non-posted backlog entries render as progressively fading hoverable squares (`n` items = `n` squares; `Gym` remains strictly Posted-only).
   - Branches updated within the last 14 days display a subtle neon rail shimmer and square glints.
 - **Boss Squares, Mastery Seals & 2-Sided Poker Chip PNGs:**
   - Every 5th earned square on a branch upgrades into a gilded Boss square, adds a Roman numeral Mastery Seal beside the branch heading, upgrades the central medallion ring, and logs the milestone in the **Boss Log** drawer.

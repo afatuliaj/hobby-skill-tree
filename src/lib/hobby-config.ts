@@ -30,7 +30,7 @@ export const PREFERRED_LEG_ORDER: Record<Side, string[]> = {
 export const VLOG_EXCLUDED_TYPES = new Set(["vlog", "alexvschin", "gym"]);
 
 /** Hobbies that only show Posted/completed squares (no faded backlog or pipeline squares). */
-export const POSTED_ONLY_HOBBIES = new Set(["vlog", "gym"]);
+export const POSTED_ONLY_HOBBIES = new Set(["gym"]);
 
 export function isPostedOnlyHobby(hobbyName: string): boolean {
   return POSTED_ONLY_HOBBIES.has(hobbyName.trim().toLowerCase());

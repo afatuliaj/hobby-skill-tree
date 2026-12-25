@@ -69,9 +69,9 @@ describe("buildSkillTree progression, Personal Hobbies, and Boss Recaps", () => 
 
     const vlog = tree.creativeLegs.find((l) => l.name === "Vlog")!;
     expect(vlog.postsPerSquare).toBe(3);
-    expect(vlog.squares).toHaveLength(0);
-    expect(vlog.backlogItems).toHaveLength(0);
-    expect(vlog.pipelineItems).toHaveLength(0);
+    expect(vlog.squares.map((s) => s.kind)).toEqual(["pipeline", "backlog"]);
+    expect(vlog.backlogItems).toHaveLength(1);
+    expect(vlog.pipelineItems).toHaveLength(1);
 
     const avc = tree.creativeLegs.find((l) => l.name === "AlexVsChin")!;
     expect(avc.postsPerSquare).toBe(3);
